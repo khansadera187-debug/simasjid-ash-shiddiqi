@@ -1,4 +1,4 @@
--- SiMasjid Masjid Ash-Shidiqi: seluruh skema database dalam satu file.
+-- SiMasjid Masjid Ash-Shiddiqi: seluruh skema database dalam satu file.
 -- Tempel semuanya di Supabase SQL Editor lalu klik Run (cukup sekali).
 
 -- ===== supabase/migrations/0001_tahap1.sql =====
@@ -24,7 +24,7 @@ exception when duplicate_object then null; end $$;
 -- ---------- Pengaturan (satu baris) ----------
 create table if not exists public.pengaturan (
   id int primary key default 1 check (id = 1),
-  nama_masjid text not null default 'Masjid Ash-Shidiqi',
+  nama_masjid text not null default 'Masjid Ash-Shiddiqi',
   alamat text not null default '',
   tahun_hijriah int not null default 1448,
   -- Perkiraan 1 Ramadhan 1448 H. Sesuaikan setelah sidang isbat.
@@ -570,10 +570,10 @@ create policy "album dihapus" on public.album for delete using (public.punya_per
 alter table public.surat add column if not exists tautan text check (tautan is null or (tautan ~ '^https://[^\s]+$' and length(tautan) <= 500));
 
 -- ===== Pengaturan awal =====
--- Pengaturan awal untuk Masjid Ash-Shidiqi (dibuat dari masjid.config.json)
+-- Pengaturan awal untuk Masjid Ash-Shiddiqi (dibuat dari masjid.config.json)
 update public.pengaturan set
-  nama_masjid = 'Masjid Ash-Shidiqi',
-  alamat = 'Alamat Masjid Ash-Shidiqi (belum diisi)',
+  nama_masjid = 'Masjid Ash-Shiddiqi',
+  alamat = 'Alamat Masjid Ash-Shiddiqi (belum diisi)',
   tahun_hijriah = 1448,
   tanggal_mulai = '2027-02-08',
   jumlah_hari = 30,

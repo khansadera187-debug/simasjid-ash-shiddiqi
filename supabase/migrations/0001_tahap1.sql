@@ -20,7 +20,7 @@ exception when duplicate_object then null; end $$;
 -- ---------- Pengaturan (satu baris) ----------
 create table if not exists public.pengaturan (
   id int primary key default 1 check (id = 1),
-  nama_masjid text not null default 'Masjid Ash-Shidiqi',
+  nama_masjid text not null default 'Masjid Ash-Shiddiqi',
   alamat text not null default '',
   tahun_hijriah int not null default 1448,
   -- Perkiraan 1 Ramadhan 1448 H. Sesuaikan setelah sidang isbat.

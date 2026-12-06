@@ -1,6 +1,6 @@
 # SiMasjid · Modul Ramadhan 1448 H
 
-Sistem Informasi Manajemen Masjid Ash-Shidiqi. Salinan dari template SiMasjid; identitas masjid diatur di `masjid.config.json`.
+Sistem Informasi Manajemen Masjid Ash-Shiddiqi. Salinan dari template SiMasjid; identitas masjid diatur di `masjid.config.json`.
 Modul Ramadhan disusun mengikuti struktur **LPJ Ramadhan 1447 H** supaya LPJ 1448 H bisa dicetak langsung dari aplikasi.
 
 **Teknologi:** Next.js 16 · React 19 · Tailwind CSS 4 · Motion · Supabase (Postgres, Auth, Storage) · Vercel · PWA
