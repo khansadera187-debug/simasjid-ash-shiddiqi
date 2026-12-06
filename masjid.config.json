@@ -1,0 +1,26 @@
+{
+  "nama_masjid": "Masjid Ash-Shidiqi",
+  "nama_singkat": "Ash-Shidiqi",
+  "alamat": "Alamat Masjid Ash-Shidiqi (belum diisi)",
+  "kota": "Yogyakarta",
+  "wilayah": "Kampung Sekitar",
+
+  "tahun_hijriah": 1448,
+  "tanggal_mulai": "2027-02-08",
+  "jumlah_hari": 30,
+
+  "kode_surat": "PAN-RMD/MAS",
+  "ketua_nama": "",
+  "sekretaris_nama": "",
+  "ketua_takmir": "",
+
+  "zakat_beras_kg": 2.5,
+  "zakat_uang": 50000,
+  "fidyah_per_hari": 65000,
+
+  "tema": "biru",
+  "logo": "",
+
+  "supabase_url": "",
+  "supabase_publishable_key": ""
+}
