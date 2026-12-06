@@ -19,6 +19,8 @@ export interface DataSource {
 
   pengaturan(): Promise<Pengaturan>;
   simpanPengaturan(p: Pengaturan): Promise<void>;
+  /** Unggah gambar logo, kembalikan URL publiknya. */
+  unggahLogo(berkas: Blob): Promise<string>;
   ringkasanPublik(): Promise<RingkasanPublik>;
 
   daftarTransaksi(): Promise<Transaksi[]>;

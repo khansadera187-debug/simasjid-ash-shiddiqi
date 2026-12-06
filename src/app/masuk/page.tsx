@@ -11,6 +11,7 @@ import { toast } from "@/components/ui/toast";
 import { useAuth } from "@/components/providers";
 import { data } from "@/lib/data";
 import type { Peran } from "@/lib/types";
+import { Kredit } from "@/components/kredit";
 import { JUDUL_RAMADHAN } from "@/lib/masjid";
 
 const DEMO: { peran: Peran; label: string; ket: string; ikon: typeof Crown }[] = [
@@ -98,6 +99,7 @@ export default function Masuk() {
           )}
         </motion.div>
       </div>
+      <Kredit />
     </div>
   );
 }

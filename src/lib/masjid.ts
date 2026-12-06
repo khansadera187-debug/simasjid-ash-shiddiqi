@@ -37,3 +37,6 @@ export const TEMA = DAFTAR_TEMA[NAMA_TEMA];
 
 /** "Ramadhan 1448 H" */
 export const JUDUL_RAMADHAN = `Ramadhan ${MASJID.tahun_hijriah} H`;
+
+/** Pembuat aplikasi SiMasjid (sama untuk semua salinan masjid). */
+export const PEMBUAT = { nama: "Senoaji Wibowo", email: "seno@poltekkes-bsi.ac.id" } as const;

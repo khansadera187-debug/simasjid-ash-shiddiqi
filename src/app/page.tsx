@@ -9,6 +9,7 @@ import { useAuth } from "@/components/providers";
 import { usePengaturan, useRingkasanPublik } from "@/lib/hooks";
 import { POS } from "@/lib/types";
 import { rupiah, rupiahRingkas, tanggalHijriah } from "@/lib/format";
+import { Kredit } from "@/components/kredit";
 import { MASJID } from "@/lib/masjid";
 
 export default function Landing() {
@@ -102,6 +103,7 @@ export default function Landing() {
         ))}
       </div>
       <p className="mt-8 text-center text-[11px] text-ink-mute">{atur?.alamat ?? MASJID.alamat}</p>
+      <Kredit className="mt-1.5" />
     </div>
   );
 }

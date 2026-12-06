@@ -168,6 +168,9 @@ export const demoSource: DataSource = {
 
   async pengaturan() { return load().pengaturan; },
   async simpanPengaturan(p) { const db = load(); db.pengaturan = p; save(db); },
+  async unggahLogo(berkas) {
+    return new Promise<string>((res) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.readAsDataURL(berkas); });
+  },
   async ringkasanPublik() { await tunda(); return hitungRingkasan(load().transaksi); },
 
   async daftarTransaksi() { await tunda(); return sorted(load().transaksi); },

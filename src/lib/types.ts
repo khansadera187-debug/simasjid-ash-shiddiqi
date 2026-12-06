@@ -21,6 +21,8 @@ export interface Pengaturan {
   kode_surat: string;
   ketua_nama: string | null;
   sekretaris_nama: string | null;
+  /** URL logo yang diunggah Ketua; kosong = logo dari masjid.config.json atau bulan sabit bawaan. */
+  logo_url?: string | null;
 }
 
 export interface Panitia {

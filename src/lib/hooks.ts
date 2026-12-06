@@ -1,9 +1,12 @@
 "use client";
 import useSWR from "swr";
 import { data } from "./data";
+import { MASJID } from "./masjid";
 import type { Album, Agenda, Dokumentasi, Inventaris, Jadwal, Mustahik, Rapat, Surat, ZakatMasuk, ZakatSalur } from "./types";
 
 export const usePengaturan = () => useSWR("pengaturan", () => data.pengaturan());
+/** Logo aktif: unggahan Ketua → masjid.config.json → null (bulan sabit bawaan). */
+export const useLogo = (): string | null => usePengaturan().data?.logo_url || MASJID.logo || null;
 export const useTransaksi = (aktif = true) => useSWR(aktif ? "transaksi" : null, () => data.daftarTransaksi());
 export const usePanitia = () => useSWR("panitia", () => data.daftarPanitia());
 export const usePengguna = (aktif = true) => useSWR(aktif ? "pengguna" : null, () => data.daftarPengguna());

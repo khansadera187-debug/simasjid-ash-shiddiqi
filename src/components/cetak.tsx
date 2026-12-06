@@ -1,9 +1,12 @@
+"use client";
+
 import type { Pengaturan } from "@/lib/types";
-import { MASJID } from "@/lib/masjid";
+import { useLogo } from "@/lib/hooks";
 
 export function LogoMasjid({ className = "size-16" }: { className?: string }) {
+  const logo = useLogo();
   // eslint-disable-next-line @next/next/no-img-element
-  if (MASJID.logo) return <img src={MASJID.logo} alt="" className={`${className} object-contain`} />;
+  if (logo) return <img src={logo} alt="" className={`${className} object-contain`} />;
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
       <circle cx="32" cy="32" r="30" style={{ fill: "var(--cetak-tua)" }} />

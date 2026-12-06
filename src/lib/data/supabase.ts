@@ -50,10 +50,22 @@ export const supabaseSource: DataSource = {
   },
 
   async pengaturan() {
-    return cek(await sb().from("pengaturan").select("nama_masjid,alamat,tahun_hijriah,tanggal_mulai,jumlah_hari,zakat_beras_kg,zakat_uang,fidyah_per_hari,kode_surat,ketua_nama,sekretaris_nama").eq("id", 1).single()) as Pengaturan;
+    // "*" supaya database yang belum menjalankan migrasi 0009 (tanpa kolom logo_url) tetap terbaca.
+    const r = cek(await sb().from("pengaturan").select("*").eq("id", 1).single()) as Pengaturan & { id?: number; updated_at?: string };
+    delete r.id;
+    delete r.updated_at;
+    return r;
   },
   async simpanPengaturan(p) {
-    cek(await sb().from("pengaturan").update({ ...p, updated_at: new Date().toISOString() }).eq("id", 1));
+    const baris: Record<string, unknown> = { ...p, updated_at: new Date().toISOString() };
+    if (baris.logo_url === undefined) delete baris.logo_url;
+    cek(await sb().from("pengaturan").update(baris).eq("id", 1));
+  },
+  async unggahLogo(berkas) {
+    const ext = berkas.type === "image/png" ? "png" : berkas.type === "image/webp" ? "webp" : "jpg";
+    const path = `logo-${Date.now()}.${ext}`;
+    cek(await sb().storage.from("logo").upload(path, berkas, { contentType: berkas.type || "image/png", upsert: false }));
+    return sb().storage.from("logo").getPublicUrl(path).data.publicUrl;
   },
   async ringkasanPublik() {
     return cek(await sb().rpc("ringkasan_publik")) as RingkasanPublik;

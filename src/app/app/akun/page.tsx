@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSWRConfig } from "swr";
-import { LogOut, ShieldCheck, Settings2, RotateCcw, UsersRound, Check, X } from "lucide-react";
+import { LogOut, ShieldCheck, Settings2, RotateCcw, UsersRound, Check, X, ImageUp } from "lucide-react";
 import { useAuth } from "@/components/providers";
 import { Bidang, JudulHalaman, Kartu, Masukan, MasukanRupiah, Pilihan, Tombol, Lencana, cx } from "@/components/ui";
 import { toast } from "@/components/ui/toast";
@@ -12,6 +12,9 @@ import { data } from "@/lib/data";
 import { resetDemo } from "@/lib/data/demo";
 import { LABEL_PERAN, bisa, type Pengaturan, type Peran } from "@/lib/types";
 import { MASJID } from "@/lib/masjid";
+import { kompresLogo } from "@/lib/gambar";
+import { Logo } from "@/components/logo";
+import { Kredit } from "@/components/kredit";
 import { inisial, tanggalPanjang } from "@/lib/format";
 
 const HAK: { label: string; peran: Peran[] }[] = [
@@ -78,6 +81,7 @@ export default function Akun() {
           <Tombol varian="kaca" onClick={async () => { resetDemo(); await segarkan(); router.replace("/masuk"); }}><RotateCcw className="size-4" /> Reset</Tombol>
         </Kartu>
       )}
+      <Kredit className="pt-2" />
     </div>
   );
 }
@@ -94,6 +98,7 @@ function FormPengaturan({ awal }: { awal: Pengaturan }) {
   return (
     <Kartu className="p-5">
       <p className="mb-4 flex items-center gap-2 font-semibold"><Settings2 className="size-4 text-gold" /> Pengaturan Ramadhan</p>
+      <GantiLogo atur={f} ubah={(logo_url) => setF({ ...f, logo_url })} />
       <div className="grid gap-3 sm:grid-cols-2">
         <Bidang label="Nama masjid"><Masukan value={f.nama_masjid} onChange={(e) => setF({ ...f, nama_masjid: e.target.value })} /></Bidang>
         <Bidang label="Tahun Hijriah"><Masukan type="number" value={f.tahun_hijriah} onChange={(e) => setF({ ...f, tahun_hijriah: Number(e.target.value) })} /></Bidang>
@@ -124,6 +129,49 @@ function FormPengaturan({ awal }: { awal: Pengaturan }) {
         catch (e) { toast.galat((e as Error).message); } finally { setSimpan(false); }
       }}>Simpan pengaturan</Tombol>
     </Kartu>
+  );
+}
+
+function GantiLogo({ atur, ubah }: { atur: Pengaturan; ubah: (url: string | null) => void }) {
+  const { mutate } = useSWRConfig();
+  const [proses, setProses] = useState(false);
+  const simpanLogo = async (logo_url: string | null) => {
+    await data.simpanPengaturan({ ...atur, logo_url });
+    ubah(logo_url);
+    await mutate("pengaturan");
+  };
+  const pilih = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const berkas = e.target.files?.[0];
+    e.target.value = "";
+    if (!berkas) return;
+    if (!berkas.type.startsWith("image/")) return toast.galat("Pilih berkas gambar (PNG, JPG, atau WebP).");
+    setProses(true);
+    try {
+      const url = await data.unggahLogo(await kompresLogo(berkas));
+      await simpanLogo(url);
+      toast.ok("Logo masjid diganti");
+    } catch (err) { toast.galat((err as Error).message); } finally { setProses(false); }
+  };
+  return (
+    <div className="mb-5 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+      <Logo className="size-16 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold">Logo masjid</p>
+        <p className="text-xs text-ink-mute">Tampil di aplikasi, kop surat, LPJ, sertifikat. PNG berlatar transparan paling bagus.</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <label className={cx("inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/15", proses && "pointer-events-none opacity-60")}>
+            <ImageUp className="size-3.5" /> {proses ? "Mengunggah…" : "Ganti logo"}
+            <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={pilih} />
+          </label>
+          {atur.logo_url && (
+            <button type="button" disabled={proses} className="rounded-xl px-3 py-1.5 text-xs text-ink-mute hover:bg-white/5 hover:text-ink"
+              onClick={async () => { setProses(true); try { await simpanLogo(null); toast.ok("Kembali ke logo bawaan"); } catch (err) { toast.galat((err as Error).message); } finally { setProses(false); } }}>
+              Pakai logo bawaan
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
